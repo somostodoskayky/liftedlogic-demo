@@ -1,8 +1,8 @@
-import { Stack, Typography, keyframes } from '@mui/material';
+import { Stack, Typography, FormControl, keyframes } from '@mui/material';
 import { PageLayout } from '../layouts';
 import { styled } from '@mui/material/styles';
 import { useMain } from '../Context';
-import { StyledButton } from '../components'
+import { StyledButton, BootstrapInput } from '../components'
 
 const TextWrap = styled(Stack)({
   alignItems: 'center',
@@ -55,13 +55,18 @@ export default function Step16() {
           </Typography>
         </TextWrap>
         <FormWrap>
-          <Typography variant="h2" fontSize={32} align='center' fontWeight={700} lineHeight={1.5} color="info">
-            Total Historical Revenue
-          </Typography>
-
-          <Typography variant="h2" fontSize={32} align='center' fontWeight={700} lineHeight={1.5} color="info">
-            Total # of Customers
-          </Typography>
+          <FormControl fullWidth>
+            <Typography variant="h2" fontSize={32} align='center' fontWeight={700} lineHeight={1.5} color="info" mb={3.5}>
+              Total Historical Revenue
+            </Typography>
+            <BootstrapInput placeholder='#' />
+          </FormControl>
+          <FormControl fullWidth>
+            <Typography variant="h2" fontSize={32} align='center' fontWeight={700} lineHeight={1.5} color="info" mb={3.5}>
+              Total # of Customers
+            </Typography>
+            <BootstrapInput placeholder='$' />
+          </FormControl>
         </FormWrap>
         <Stack mt={5} mb={12}>
           <StyledButton onClick={() => onClick('11')}>Next</StyledButton>
