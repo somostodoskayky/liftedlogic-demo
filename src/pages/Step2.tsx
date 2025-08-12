@@ -34,7 +34,7 @@ const FormWrap = styled(Stack)(({ theme }) => ({
   },
 }));
 
-const StyledButton = styled(Button)(({ theme }) => ({
+const DataButton = styled(Button)(({ theme }) => ({
   backgroundColor: theme.palette.common.white,
   padding: 16,
   boxShadow: '0 18px 46px rgba(0, 0, 0, .06)',
@@ -55,8 +55,8 @@ const fadeIn = keyframes`
 export default function Step2() {
   const { setStep } = useMain();
 
-  const onClick = (val: string) => {
-    setStep(3)
+  const onClick = (val: number) => {
+    setStep(val)
   }
 
   return (
@@ -77,18 +77,18 @@ export default function Step2() {
           </Typography>
         </TextWrap>
         <FormWrap>
-          <StyledButton onClick={() => onClick('1')}>
+          <DataButton onClick={() => onClick(3)}>
             <Box component='img' src='./icons/Website-indigo-icon2.webp' mr={1.5} />
             New Website
-          </StyledButton>
-          <StyledButton onClick={() => onClick('2')}>
+          </DataButton>
+          <DataButton onClick={() => onClick(13)}>
             <Box component='img' src='./icons/Marketing-pink-icon.webp' mr={1.5} />
             Ongoing Marketing
-          </StyledButton>
-          <StyledButton onClick={() => onClick('3')}>
+          </DataButton>
+          <DataButton onClick={() => onClick(3)}>
             <Box component='img' src='./icons/Both-yellow-icon.webp' mr={1.5} />
             Both
-          </StyledButton>
+          </DataButton>
         </FormWrap>
       </Stack>
     </PageLayout>

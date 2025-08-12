@@ -56,7 +56,7 @@ export default function Step7() {
   const { setStep } = useMain();
 
   const onClick = (val: string) => {
-    setStep(7)
+    setStep(8)
   }
 
   return (
@@ -81,23 +81,15 @@ export default function Step7() {
         </TextWrap>
         <FormWrap>
           <StyledButton onClick={() => onClick('1')}>
-            <Box component='img' src='./icons/product-indigo.webp' mr={1.5} />
-            Products
+            <Box component='img' src='./icons/Yes-svg.webp' mr={1.5} />
+            Yes
           </StyledButton>
           <StyledButton onClick={() => onClick('2')}>
-            <Box component='img' src='./icons/invoice-pink.webp' mr={1.5} />
-            Invoices
+            <Box component='img' src='./icons/No-svg.webp' mr={1.5} />
+            No
           </StyledButton>
           <StyledButton onClick={() => onClick('3')}>
-            <Box component='img' src='./icons/ticket-yellow.webp' mr={1.5} />
-            Tickets / RSVPs
-          </StyledButton>
-          <StyledButton onClick={() => onClick('3')}>
-            <Box component='img' src='./icons/donation-green.webp' mr={1.5} />
-            Donations
-          </StyledButton>
-          <StyledButton onClick={() => onClick('3')}>
-            <Box component='img' src='./icons/not-sure-blue.webp' mr={1.5} />
+            <Box component='img' src='./icons/Not-sure-svg.webp' mr={1.5} />
             Not Sure
           </StyledButton>
         </FormWrap>
