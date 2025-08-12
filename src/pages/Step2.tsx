@@ -4,15 +4,35 @@ import { styled } from '@mui/material/styles';
 import { useMain } from '../Context';
 
 const TextWrap = styled(Stack)({
-  alignItems: 'center'
+  alignItems: 'center',
+  maxWidth: 700
 });
 
-const FormWrap = styled(Stack)({
+const FormWrap = styled(Stack)(({ theme }) => ({
   marginTop: 80,
   width: '100%',
   flexDirection: 'row',
-  gap: 32
-});
+  gap: 32,
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  '& > *': {
+    flex: '0 0 calc(33.333% - 21.33px)', // 3 per row, gap compensation (32 * 2 /3)
+    maxWidth: 'calc(33.333% - 21.33px)',
+  },
+  [theme.breakpoints.down('md')]: {
+    '& > *': {
+      flex: '0 0 calc(50% - 16px)', // 2 per row on smaller screen
+      maxWidth: 318,
+    },
+  },
+  [theme.breakpoints.down('sm')]: {
+    '& > *': {
+      flex: '0 0 calc(100%)', // 2 per row on smaller screen
+      maxWidth: 560,
+    },
+  },
+}));
 
 const StyledButton = styled(Button)(({ theme }) => ({
   backgroundColor: theme.palette.common.white,
@@ -22,7 +42,8 @@ const StyledButton = styled(Button)(({ theme }) => ({
   color: theme.palette.secondary.main,
   fontSize: 20,
   fontWeight: 700,
-  width: '100%'
+  width: '100%',
+  marginBottom: 16
 }));
 
 // Pure fade-in animation
@@ -51,7 +72,7 @@ export default function Step2() {
           <Typography component="p" fontSize={16} fontWeight={700} color="secondary">
             "*" indicates required fields
           </Typography>
-          <Typography variant="h2" fontSize={40} fontWeight={700} lineHeight={'48px'} color="info">
+          <Typography variant="h2" fontSize={{ sm: 40, xs: 32 }} align='center' fontWeight={700} lineHeight={'48px'} color="info">
             What do you need?
           </Typography>
         </TextWrap>
